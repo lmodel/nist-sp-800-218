@@ -1,0 +1,17 @@
+id: 50800276679-1
+workflow: knowledge-librarian
+trigger: schedule
+started_at: '2026-12-21T12:26:21Z'
+ended_at: '2026-12-21T12:40:13Z'
+commit: 4d56f9dfe29d2fad89b14b6e1ce786fcc072017f
+work_list: sha256:a59b24eeece7ab19e7ba2b3513b1957e5799973993c073a180d2f1cd3bfb742a
+agents:
+- role: skill
+  name: ktl-librarian
+  version: 0.77.0
+- role: harness
+  name: npx -y @anthropic-ai/claude-code@2.1.281 --permission-mode dontAsk --allowedTools
+    Read,Edit(/.lokf/patch.yaml),Bash(git:*),Bash(uv:*),Bash(uvx:*),Bash(just:*),Bash(bash:*)
+agent_exit: 1
+outcome: agent_failed
+url: https://github.com/lmodel/nist-sp-800-218/actions/runs/50800276679/attempts/1
