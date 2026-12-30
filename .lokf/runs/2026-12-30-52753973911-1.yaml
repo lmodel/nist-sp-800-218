@@ -1,0 +1,30 @@
+id: 52753973911-1
+workflow: knowledge-librarian
+trigger: schedule
+started_at: '2026-12-30T12:53:11Z'
+ended_at: '2026-12-30T13:06:23Z'
+commit: 0ae471bd5d6fbf3024dd74cfd9e4ef051de1549e
+work_list: sha256:8861311cab24b27cd2d01303405b8bbb694be2d2a8e4541706baf02f4bc3ea81
+patch_file: sha256:4056345a767c96367e8709db131e3df24c7c5689d78a824b7bf4d05410f70777
+agents:
+- role: skill
+  name: ktl-librarian
+  version: 0.80.0
+- role: harness
+  name: npx -y @anthropic-ai/claude-code@2.1.281 --permission-mode dontAsk --allowedTools
+    Read,Edit(/.lokf/patch.yaml),Bash(git:*),Bash(uv:*),Bash(uvx:*),Bash(just:*),Bash(bash:*)
+agent_exit: 0
+checks:
+- name: write-scope
+  result: success
+- name: pen
+  result: success
+- name: lokf-validate
+  result: success
+- name: conventions
+  result: success
+- name: provenance
+  result: success
+outcome: changed
+pull_request: 61
+url: https://github.com/lmodel/nist-sp-800-218/actions/runs/52753973911/attempts/1
