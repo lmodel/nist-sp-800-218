@@ -1,5 +1,20 @@
 # Change Log
 
+## 2026-12-30
+
+* **Changed**: `project/` also holds `linkml/` and `rdf/`, a merged schema and Turtle that `project.justfile`'s own recipes write; `just gen-project` writes neither.
+* **Changed**: `tests/test_watch.py` gained a seventh test, `test_which_failures_mean_no_answer`, that checks which exceptions the watch treats as a source not answering.
+* **Changed**: the map now counts eleven workflow files and concepts, since Scorecard and CodeQL joined the nine already named, and names `project.justfile` beside `justfile` as a source of Generated artefacts.
+* **Changed**: the website's build tools are pinned by a uv lock, not an npm one, since the site moved to Hugo; `.github/dependabot.yml` now holds five update entries, not four, with the website's own uv entry among them.
+* **Changed**: the schedule reads 06:17 UTC, the time the workflow's own cron line gives, not 06:00.
+* **Changed**: Knowledge Release also attaches an evidence table of each concept's provenance, and, on a public repository, a signed build-provenance file.
+* **Changed**: `validate-markdown` now checks links twice, sixty seconds apart, and treats a persistent 503 from raw.githubusercontent.com as a warning, not a failure; `lychee.toml` paces requests to github.com and raw.githubusercontent.com and excludes badge services that time out for a CI runner.
+* **Changed**: the watch now closes its issue once the check passes again, and tolerates one week where a source does not answer before it counts that as a finding.
+* **Rewrite**: the workflow now runs daily, on each repository's own weekday, with six jobs (earlier, refresh, apply, publish, record, keep), and installs the librarian skill from the `ktl` package's own pin instead of a `TRUST_LADDER_SKILLS_REF` tag at v0.59.0.
+* **Rewrite**: the workflow now runs daily, not weekly, with four jobs (earlier, sync, lock, publish); a workflow-file change is held as an artifact for a person to apply, since the review and push-workflows jobs it used to have are gone.
+* **Added**: Scorecard (scorecard.yml), from `.github/workflows/scorecard.yml`, which this bundle had not yet named among the workflows.
+* **Added**: CodeQL (codeql.yml), from `.github/workflows/codeql.yml`, which this bundle had not yet named among the workflows.
+
 ## 2026-11-15
 
 * **Changed**: sources and text follow the move of `.github/release` to `.release`.

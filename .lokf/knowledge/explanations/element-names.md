@@ -26,7 +26,7 @@ generated:
 status: draft
 verified:
   - by: process:ktl-librarian
-    at: "2026-10-30T09:20:58Z"
+    at: "2026-12-30T13:05:29Z"
 ---
 
 # Element names and the shared namespace

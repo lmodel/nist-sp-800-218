@@ -27,7 +27,7 @@ sources:
     title: the naming rule
 generated:
   by: process:ktl-librarian
-  at: "2026-10-30T09:17:17Z"
+  at: "2026-12-30T13:05:29Z"
 status: draft
 ---
 
@@ -42,12 +42,12 @@ status: draft
 - blank mapped items;
 - a key the class does not declare.
 
-`tests/test_data.py` loads each valid example into the dataclasses, holds each to the validator, which must pass a valid example and fail a counter-example at the place its first line names, and checks that every class has an example.[^test_data.py] `tests/test_upstream.py` derives the whole of version 1.1 from NIST's catalog copy and holds it to the validator and to the publication's counts, as [NIST's SSDF catalog copy](ssdf-catalog-copy.md) says.[^test_upstream.py] `tests/test_watch.py` runs `scripts/check_upstream_release.py` against answers it builds itself, with no network: a release that drops the catalog's folder, a network failure, a file NIST adds, a moved tag and a changed licence.[^test_watch.py]
+`tests/test_data.py` loads each valid example into the dataclasses, holds each to the validator, which must pass a valid example and fail a counter-example at the place its first line names, and checks that every class has an example.[^test_data.py] `tests/test_upstream.py` derives the whole of version 1.1 from NIST's catalog copy and holds it to the validator and to the publication's counts, as [NIST's SSDF catalog copy](ssdf-catalog-copy.md) says.[^test_upstream.py] `tests/test_watch.py` runs `scripts/check_upstream_release.py` against answers it builds itself, with no network: a release that drops the catalog's folder, a network failure, a file NIST adds, a moved tag, a changed licence, and which failures count as no answer at all, so the watch can tell a source that is merely slow from one that is gone.[^test_watch.py]
 
 `tests/test_schema_rules.py` checks the adapt copy against LOKF's `lokf.yaml` and three neighbours: the schema assets of lmodel/slsa v0.7.0, lmodel/github-actions v0.2.1 and lmodel/oscal v0.1.0, each pinned by its SHA-256 checksum.[^test_schema_rules.py] No class, enum, type or subset may share a name, and the copy shares no key with a neighbour. The test also checks that the copy roots exactly the three concept classes, that every mapping uses a prefix the copy binds, and that every `oscal:` mapping names a class of lmodel/oscal's copy. `just test` runs the tests, generates the project into `tmp/`, and runs the examples through `linkml-run-examples`.
 
 [^data]: tests/data, valid/ and invalid/
 [^test_data.py]: tests/test_data.py, the four tests
 [^test_upstream.py]: tests/test_upstream.py, the tests and COUNTS
-[^test_watch.py]: tests/test_watch.py, the stubbed upstream and its six tests
+[^test_watch.py]: tests/test_watch.py, the stubbed upstream and its seven tests
 [^test_schema_rules.py]: tests/test_schema_rules.py, NEIGHBOURS and the tests
